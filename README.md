@@ -68,6 +68,8 @@ cp -r standard-video-prompt ~/.agents/skills/
 ```
 video-prompt-skills/
 ├── README.md
+├── LICENSE
+├── NOTICE.md
 ├── video-prompt-architect/
 │   └── SKILL.md
 ├── muse-video-prompt/
@@ -75,3 +77,12 @@ video-prompt-skills/
 └── standard-video-prompt/
     └── SKILL.md
 ```
+
+## 来源与致谢
+
+本仓库不是完全原创：两个延伸 Skill 是在开源项目基础上改写、延伸而成的。
+
+- `muse-video-prompt`：基于 LuoJiangYong/muse-video-skill（MIT © 2026 Jiang Yong Luo），https://github.com/LuoJiangYong/muse-video-skill
+- `standard-video-prompt`：参考 zhenbai123/GPT-code-video-skills（MIT），https://github.com/zhenbai123/GPT-code-video-skills；其中反推视频工作流改编自 JuneYaooo/rea-video（Apache-2.0）
+
+完整声明见 `NOTICE.md`。本仓库整体以 MIT 协议发布，见 `LICENSE`。
