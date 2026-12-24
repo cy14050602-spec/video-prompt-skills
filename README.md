@@ -99,3 +99,17 @@ video-prompt-skills/
 - `standard-video-prompt`：参考 zhenbai123/GPT-code-video-skills（MIT），https://github.com/zhenbai123/GPT-code-video-skills；其中反推视频工作流改编自 JuneYaooo/rea-video（Apache-2.0）
 
 完整声明见 `NOTICE.md`。本仓库整体以 MIT 协议发布，见 `LICENSE`。
+
+## 更新日志
+
+### 2026-12-24
+- **新增 `muse2-realism-video`**：根据 [@billelxyz《AI Realism using Muse 2 (FULL GUIDE)》](https://x.com/billelxyz/status/2134231591895322866) 及 `@gokayfem` 纪实方法论改编，沉淀 6 条写实铁律、角色设定表 Prompt（关 Prompt Enhancer）、多参考图清单与 10 块骨架英文视频 Prompt，默认 15s 黄金档、按需扩展至 20–30s，并在 `SKILL.md`、`README.md`、`NOTICE.md` 醒目标注 X 原文出处与 AI 发布提示。
+- **升级 `muse-video-prompt`**：单镜上限从 10 秒放宽至 30 秒，但改为弹性时长路由（5–8s 短镜 / 12–15s 黄金档 / 16–30s 按需长镜）；单镜 ≥12s 强制加入 3–6s 时间轴锚点；单镜直出允许 `native` 原生声景，多镜拼接仍默认 `external` 静音出片。
+- **升级 `standard-video-prompt`**：第 3 层动态素材改为双轨（产品/快剪继续 2–6s，真人反应/对话可选 Muse 2 15–30s 长镜）；角色锁定新增轻量档（单张 16:9 灰底 4 视角角色表）。
+- **升级 `video-prompt-architect`**：更新 3 个延伸 Skill 路由（加入 `muse2-realism-video`），新增第 6 条核心原则「弹性时长与最小有效长度」。
+
+### 2026-12-23
+- 添加 MIT `LICENSE`、`NOTICE.md` 上游来源声明与 `README.md` 致谢章节。
+
+### 2026-12-16
+- 初始发布 `video-prompt-architect`、`muse-video-prompt`、`standard-video-prompt` 三个 Skill。
