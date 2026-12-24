@@ -103,6 +103,7 @@ video-prompt-skills/
 ## 更新日志
 
 ### 2026-12-24
+- **实测优化 `muse2-realism-video`（9/10 验证）**：补入 4 条“去 AI 味防过头”实测避坑——反刻意瑕疵（别硬写雀斑/红晕）、反微操表情（只写动作与视线）、反播音腔长台词（中文砍到 2–4 字口语碎句，去掉 `intelligible`）、反精装民宿布景（平淡顶灯 + 日常杂物）。
 - **新增 `muse2-realism-video`**：根据 [@billelxyz《AI Realism using Muse 2 (FULL GUIDE)》](https://x.com/billelxyz/status/2134231591895322866) 及 `@gokayfem` 纪实方法论改编，沉淀 6 条写实铁律、角色设定表 Prompt（关 Prompt Enhancer）、多参考图清单与 10 块骨架英文视频 Prompt，默认 15s 黄金档、按需扩展至 20–30s，并在 `SKILL.md`、`README.md`、`NOTICE.md` 醒目标注 X 原文出处与 AI 发布提示。
 - **升级 `muse-video-prompt`**：单镜上限从 10 秒放宽至 30 秒，但改为弹性时长路由（5–8s 短镜 / 12–15s 黄金档 / 16–30s 按需长镜）；单镜 ≥12s 强制加入 3–6s 时间轴锚点；单镜直出允许 `native` 原生声景，多镜拼接仍默认 `external` 静音出片。
 - **升级 `standard-video-prompt`**：第 3 层动态素材改为双轨（产品/快剪继续 2–6s，真人反应/对话可选 Muse 2 15–30s 长镜）；角色锁定新增轻量档（单张 16:9 灰底 4 视角角色表）。

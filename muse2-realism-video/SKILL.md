@@ -80,7 +80,9 @@ description: >-
 ```text
 Character reference sheet: one photograph on a seamless mid-grey studio backdrop, 16:9. Four views of the same [age/gender/background] side by side. LEFT: a head-and-shoulders close-up portrait, facing the camera. Then three full-length views at the same scale, their whole body from hair to feet in frame: facing the camera, in right profile, and from the back. Arms relaxed at their sides, standing straight, a soft neutral expression.
 
-THE [MAN/WOMAN/PERSON]: [ordinary age, nationality, ordinary build, real skin details: faint redness around nose/cheeks, small moles, eye color, natural slightly uneven eyebrows, specific nose/jaw/lip shape]. [Natural hair with flyaways / loose strands]. [EXACT outfit to appear in the video, including worn texture like bobbles/creases/faded denim/thick socks]. [Small real-life details: chipped nail polish, minimal ring, yesterday's mascara or unshaven stubble]. No heavy makeup / no retouching.
+THE [MAN/WOMAN/PERSON]: [ordinary age, nationality, ordinary build, normal natural skin tone with NO added/exaggerated freckles, NO heavy blush, no airbrushing, eye color, natural eyebrows, specific nose/jaw/lip shape]. [Natural hair with slight flyaways / loose strands]. [EXACT outfit to appear in the video, including worn texture like bobbles/creases/faded denim/thick socks]. [Optional subtle real-life details only when natural for the character]. No heavy makeup / no retouching.
+
+> **实测防翻车**：不要强行写“满脸雀斑/刻意泛红”（尤其是儿童或东亚角色），生图与视频模型会过度执行成假贴图；干净但未磨皮的 `normal natural skin tone, not airbrushed` 反而更真。
 
 PHOTOGRAPHY: shot on a medium-format camera, 85 mm at f/5.6 for the portrait, 50 mm at f/8 for the full-length views; soft, even light from a large softbox, a soft natural shadow under their feet. Real skin: visible pores, fine facial hair, small marks, natural redness; never airbrushed, never waxy, never plastic. Fabric with real creases, pilling and wear. Natural colour, restrained saturation. No text, no labels, no logos, no watermark.
 ```
@@ -111,11 +113,12 @@ PHOTOGRAPHY: shot on a medium-format camera, 85 mm at f/5.6 for the portrait, 50
 3. **Character（角色与旧细节）**：姓名、年龄、身份 + `is the [man/woman] in @ImageN: same face, eyes, skin, hair and [outfit] (ignore the grey studio backdrop and the several views, it is only their reference).` + 姿态与磨损细节。
 4. **Who is filming（谁在拍）**：画外熟人位置 + `stays off camera. Honest handheld footage, one slightly misjudged zoom in.`
 5. **Product（产品锁死）**：逐一绑定 `@Image1..@ImageK`，写明 `Keep the [item] exactly as in @ImageN.`
-6. **Living set（活着的场景）**：普通顶灯/家用光线 + 具体杂物 + 磨损皮肤/毛衣起球/碎发 + **`Leave the background alive.`**
+6. **Living set（活着的场景，防精装民宿摆拍）**：使用平淡的普通顶灯（避免“暖橙炉火 + 冷蓝雪景”这类电影冷暖对比光，也不要写 `dust motes` / `catching the firelight` 等抒情词）。少堆主题道具，优先放“不好看但真实”的生活杂物（如椅背外套、半瓶塑料水杯、拆扁的快递纸箱）+ **`Leave the background alive.`**
 7. **Camera flaws & no acting（镜头失误与禁演）**：`Framing responds to them a fraction late. Autofocus hunts once when they push the [object] towards the lens. No poses, no presenting to camera, no theatrical acting.`
-8. **Sound（房间原声与对白规则）**：`Live sound:` + 3–4 个具体环境音 + `Intelligible [Language] dialogue, two distinct natural voices, [filmer]'s closer and louder because they are holding the phone, accurate lip sync, no soundtrack or narration. The quoted lines happen once each, in order, casually, as if just thought of. Keep the hesitation and breaths. Let one reply start on the tail of a laugh.`
-9. **Timing（时间轴节拍 + 未说完的短句）**：
-   - 默认 **15 秒黄金三段**：`0-4 s`（动作 + 简短口语引语）→ `4-9 s`（关键转折/揭示动作 + 短促真实反应如 `"等等…"` / `"Wait…"`）→ `9-15 s`（情绪释放 + **自发肢体互动收尾**如推开对方膝盖/遮嘴笑/手机晃动）。
+8. **Sound（房间原声与对白规则）**：`Live sound:` + 3–4 个具体环境音 + `Casual, quiet everyday [Language] speech, not announcer-like, two distinct natural voices, [filmer]'s closer and louder because they are holding the phone, accurate lip sync, no soundtrack or narration. Keep short natural pauses, hesitation and breaths.`（**中文对白避坑**：不要写 `intelligible` 逼模型按播音腔字正腔圆念稿；句子砍到 **2–4 字口语碎句**，少用感叹号和书面词。）
+9. **Timing（时间轴节拍 + 只写动作与视线，不微操表情）**：
+   - 默认 **15 秒黄金三段**：`0-4 s`（动作 + 极短口语）→ `4-9 s`（关键触发动作 + 停顿/看向对象）→ `9-15 s`（抬头/自然一笑 + 简短反应句 + **回到当下动作自然收尾**）。
+   - **禁止微操表情**：不要写 `eyes go wide / gasps softly / crooked childhood grin / half-confused, half-amused` 等演戏指令，否则表情会生硬像提线木偶；只写**物理动作与视线转移**，微表情交给模型自然过渡。
    - **可选 20–30 秒扩展规则**（仅当剧情确需多轮对话/反转时启用，不强制拉满）：继续按 **3–6 秒一段**切节拍（例如 `0-5 s` → `5-12 s` → `12-20 s` → `20-30 s`），每段只安排 1 个核心物理动作 + 1 句自然短对白，防止后半段发散或表演化。
 10. **Ending（自然中断收尾）**：`They carry on with what they are doing as recording stops. Natural motion, ordinary exposure, no slow motion, titles, subtitles, logos or camera interface.`
 
@@ -134,6 +137,16 @@ PHOTOGRAPHY: shot on a medium-format camera, 85 mm at f/5.6 for the portrait, 50
   3. **写实 ≠ 爆款**：Prompt 只解决“看起来像真的”，真正让人看完的是**场景与情绪钩子**（误会、反转、生活化玩笑）。
   4. **单条时长与平台差异**：依赖支持原生音画与多图参考的模型（Muse 2 已支持至 30 秒，但默认优先用 **15 秒**保证性价比与稳定性；若平台限制更短或总片长 **>30 秒**，则改用 `muse-video-prompt` 拆镜拼接，并按目标平台替换 `@ImageN` 标签）。
   5. **伦理与披露**：这种逼真度极易误导观众，商业/产品内容建议明确标注为 AI 生成。
+
+---
+
+## 实测避坑（从“AI 感强烈”调到 9/10 的 4 条修正）
+
+真实测试（木屋圣诞父女场景）发现，“去 AI 味”如果写过头，反而会出现另一种假：
+1. **反“刻意瑕疵”**：不要硬塞雀斑、痣、泛红；模型会过度执行成假贴图。保留普通干净皮肤 + `not airbrushed` 最自然。
+2. **反“微操表情”**：不要写 `eyes go wide / gasps / crooked grin` 逼模型演戏；只写动作和视线，让表情自然发生。
+3. **反“播音腔长台词”**：中文对白砍到 **2–4 字口语碎句**（如 `"这按哪儿啊？"` / `"头顶。"` / `"欸，动了！"`），去掉 `intelligible` 这类播音腔约束词。
+4. **反“精装民宿布景”**：不要堆满节日道具和电影冷暖对比光（如暖橙炉火 + 冷蓝雪夜）；用平淡顶灯 + 外套/水杯/纸箱这种日常杂物反而一秒变真。
 
 ---
 
