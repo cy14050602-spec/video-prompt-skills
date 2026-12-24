@@ -33,17 +33,19 @@ description: >-
 - **第 2 层｜4K 静帧 + 透明抠图 + 字体样张（先锁 70% 视觉）**：
   - 先出 4K 产品/场景静帧、俯拍桌面图、本机字体样张对比卡；所有抠图必须铺在**纯深暗底上查白边与漏抠**。
   - **硬铁律：静态预览未获导演拍板前，严禁进入视频模型烧积分。**
-- **第 3 层｜精选关键短动态（只拍最值钱的“肉片”）**：
-  - 只把必须真实动态的少数短镜头（如 4–6 段 2 秒液体飞溅、奶浪、切面、关键人物微动作）送入视频模型（如 Google Flow `Veo 3.1 - Fast`）。
+- **第 3 层｜精选关键动态（双轨时长，不盲目拉到 30 秒）**：
+  - **快剪/纯产品动态轨道**：只把必须真实动态的少数短镜头（如 4–6 段 **2–6 秒**液体飞溅、奶浪、切面、关键微动作）送入视频模型（如 Google Flow `Veo 3.1 - Fast` 或 Muse 2）。
+  - **真人反应/口播长镜轨道（可选，Muse 2）**：若商业片包含真人拆箱、试用反应或自然对话桥段，可直接插入 1 段 **15 秒（确有必要最长 30 秒）** 的 Muse 2 纪实长镜（可结合 `muse2-realism-video` 的 6 条铁律），替代多段生硬拼接。**绝不为了用满 30 秒上限而给普通产品镜头注水。**
   - **按风险设并发数**：稳态镜头（纯液体、奶浪、滚豆）设 `x1` 省分；高风险动作（切水果、蘸酱、复杂物理互动）开 `x3` 并行盲选。
   - **特殊造型必走 I2V**：异形蛋糕、可颂、指定品牌包装或特定角色，绝不赌纯文生，必须先出高清首帧图再图生视频。
 
 ### 2. 人物/IP 一致性锁死模块（含主角时强制插入）
-只要视频包含固定人物或 IP 角色，必须在 `<workflow>` 的静帧阶段插入「角色三表锁死」，禁止直接拿单张图抽视频导致脸飘：
-- 从 1 张上传参考图生成 **3 张独立的高分辨率 4×2 网格参考表**（灰底影棚柔光、统一比例视角、严禁换脸美化、严禁合并成一张图）：
+只要视频包含固定人物或 IP 角色，必须在 `<workflow>` 的静帧阶段锁定角色参考，禁止直接拿单张图抽视频导致脸飘：
+- **标准档（多镜商业片/严格控脸）**：从 1 张上传参考图生成 **3 张独立的高分辨率 4×2 网格参考表**（灰底影棚柔光、统一比例视角、严禁换脸美化、严禁合并成一张图）：
   - `FACE-01`：8 个脸部视角（正面、左右 45°、左右正侧、仰角、俯角、微笑）
   - `BODY-01`：8 个全身 45° 转面（中性站姿、简洁不透明贴身参考服）
   - `HAIR-01`：原发型 + 7 种发型变体（完全锁定同一面部身份、表情、构图与灯光）
+- **轻量档（单镜 UGC/纪实风，Muse 2 推荐）**：只需生成 **1 张 16:9 灰底 4 视角角色表**（左特写头像 + 正面/右侧面/背面全身），穿搭与视频保持一致，并**关闭 Prompt Enhancer**（详见 `muse2-realism-video`），更省出图步骤。
 - 需要时直接在附录输出完整可复用的英文三表 Prompt：
   > `Use the uploaded images as the authoritative character identity references. Extract the original character's facial geometry, facial proportions, apparent age, skin characteristics, hair characteristics, skeletal structure, body proportions, and recognizable physical features. Reconstruct the same individual into three independent professional character reference sheets: 1. FACE-01 (eight facial views: front, left/right 45-degree, left/right profiles, upward, downward, subtle smile); 2. BODY-01 (eight full-body turnaround views at 45-degree intervals, neutral standing poses, simple opaque fitted reference clothing); 3. HAIR-01 (eight hairstyle variations including original + seven alternatives with identical facial identity, expression, framing, and lighting). Use standardized neutral gray backgrounds, uniform soft studio lighting, consistent camera perspective, equal character scale, clear 4×2 grid layouts, and accurate view labels. Preserve visual medium. Do not beautify, redesign, idealize, or reinterpret. No identity drift, no facial redesign, no body reshaping. Output exactly three separate high-resolution images, one per category, each using a 4×2 grid. Do not combine into a single image.`
 
@@ -98,7 +100,7 @@ description: >-
 1. 拆片定骨架（或从零规划）：若有参考视频，运行切镜抽帧脚本（如 reverse_video_probe.py / ffmpeg）产出分镜总览与 VIDEO.md，明确每幕时长及“静帧+代码 vs 视频模型”分工；停下来等导演确认。
 2. 调研与锁定静态视觉：查官网/真实成分定色盘与字体样张；生成 4K 静帧与俯拍满铺桌面，铺纯深暗底查抠图白边；【若含固定主角】先产出 FACE-01 / BODY-01 / HAIR-01 三张 4×2 参考表。
 3. 闸门 1 独立盲审：按独立视角逐项核查静帧与动态 Prompt（防串味、防旧模板残留、防物理错误），导演拍板后进入下一步。
-4. 拍摄精选动态素材：按风险设并发（稳态 x1，高危动作 x3），异形主体走首帧图生视频（I2V），英文 Prompt 末尾加控音约束白薅纯净物理音效。
+4. 拍摄精选动态素材：默认按最短有效时长选型（纯产品/快剪 2-6s；如需真人纪实反应或连续对话可选 Muse 2 15s，确有必要最长 30s）。按风险设并发（稳态 x1，高危动作 x3），异形主体走首帧图生视频（I2V），物理音效镜末尾加控音约束白薅纯净音效。
 5. 闸门 2 抽帧截断与配乐：每条动态素材抽 12 帧对照静帧排雷，后半段抽风则代码截断取完美窗（0 积分救片）；确认 BGM（先试听 20 秒小样）并混入剥离的纯净原声（高光处压低 BGM）。
 6. 闸门 3 九宫格终审与成片导出：搭建 Remotion/FFmpeg 合片工程，先吐 9 宫格预览图给导演确认无遮字、居中与对比度达标，再渲染终版成片 MP4；可选沉淀为复用模板 Pack。
 </workflow>
